@@ -1,61 +1,76 @@
+// Mode strict (slide 51, bonnes pratiques slide 141).
 "use strict;"
+// Déclaration de variables avec let (slide 51) ; types primitifs number / boolean (slide 37)
 let lignes= 0;
+// Constante avec const (slide 51) ; Tableau d'objets (slide 40) ; Objets littéraux {clé:valeur} (slide 39)
 const persons = [{nom:"nom-1",prenom:"prenom-1",points:5},
                     {nom:"nom-2",prenom:"prenom-2",points:10},
                     {nom:"nom-3",prenom:"prenom-3",points:15}];
 
-
+// Définition d'une fonction (slides 45-46) ; pas de fonction main() en JS : le code est exécuté de haut en bas (slide 33)
 function init(){
+// forEach : boucle sur un tableau (slide 44) avec une fonction fléchée (slide 46) passée en callback (slide 47)
    persons.forEach((elem)=>{
+// Accès aux propriétés d'un objet avec la notation pointée (slide 39)
    doInsert(elem.nom,elem.prenom,elem.points);
 
    });
     
 }
-
+// Fonction avec paramètres (slide 45)
 function doInsert(nom,prenom,points){
+// Opérateur d'incrémentation (slide 41) : variable globale modifiée dans une fonction (portée globale, slide 50)
 lignes++;
+// Appel d'une autre fonction (slide 45)
 doInsertRowTable(lignes,nom,prenom,points);
 
 }
 
 
 
+
 function doInsertRowTable(num,nom,prenom,points){
+// Retrouver un élément HTML par sélecteur CSS avec querySelector (slides 76-78) ; DOM (slides 55-56)
 const table= document.querySelector('table tbody');
 
+// Création d'un élément HTML à partir de zéro avec createElement (slide 104)
 let row = document.createElement("tr");
 
+// setAttribute : modifier/ajouter un attribut d'un élément (slide 107)
 row.setAttribute("class","row");
+// Création de plusieurs éléments td (slide 104)
 const col1 = document.createElement("td");
 const col2 = document.createElement("td");
 const col3 = document.createElement("td");
 const col4 = document.createElement("td");
 const col5 = document.createElement("td");
-
+// innerText : modifier le contenu textuel d'un élément (slides 90-91)
 col1.innerText = num;
 col2.innerText = nom;
 col3.innerText = prenom;
 col4.innerText = points;
+// Création d'un élément input (slide 104) et définition de son type avec setAttribute (slide 107)
 const chkbx = document.createElement("input")
 chkbx.setAttribute("type","checkbox");
+// appendChild : ajouter un élément enfant à la fin (slides 103-104)
 col5.appendChild(chkbx);
 
-
+// Attribut class défini avec setAttribute (slide 107)
 col1.setAttribute("class","col_number");
 col2.setAttribute("class","col_text");
 col3.setAttribute("class","col_text");
 col4.setAttribute("class","col_number");
 col5.setAttribute("class","col_chkbox");
-
+// append : ajouter plusieurs éléments à la fin, méthode plus simple (slides 97-98)
 row.append(col1,col2,col3,col4,col5);
-
+// Insertion dans le DOM de la ligne créée (slides 103-104)
 table.appendChild(row);
 
 }
 function consoleTableau(){
     console.log(persons);
 }
-
+// Appel de init() en fin de script : le script s'exécute de haut en bas (slide 33) ;
+// placé en fin de body (ou avec defer / DOMContentLoaded) pour que le DOM soit chargé (slides 26-27)
 init()
 
